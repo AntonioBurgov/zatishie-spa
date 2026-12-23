@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+.backups/
+apps-script/Code.gs
+.claude/
+.taste-skill/
+docs/

@@ -1,0 +1,121 @@
+/*
+ * Booking calendar, its window with the person's photo (#with), and the small parts both it and the hero
+ * use (.cta .line .arr .actions .unseen). Set the --sh-* tokens; leave this file alone.
+ */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.arr { flex: none; display: inline-block; width: .72em; height: .72em; background: currentColor; rotate: 0deg;
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9'%3E%3Cpath d='M2 14 14 2M4.5 2H14v9.5'/%3E%3C/svg%3E");
+  -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat; }
+.arr.right { rotate: 45deg; } .arr.down { rotate: 135deg; } .arr.left { rotate: 225deg; }
+
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 52px; padding: 12px 24px;
+  background: var(--sh-accent); color: var(--sh-dark); border-radius: 3px; font-weight: 650; text-align: center;
+  transition: transform 160ms var(--sh-out), background-color 160ms ease; }
+.line { display: inline-flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; padding-top: 4px;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 7px) / 100% 1px no-repeat; transition: background-size 220ms var(--sh-out); }
+.go { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--sh-link); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; }
+:is(.cta, .line):active, #calendar button:active { transform: scale(.97); }
+#calendar { flex: 1; margin-top: 18px; }
+.picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.picker > :first-child { padding-right: clamp(0px, 2vw, 32px); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+label { display: block; font-size: 15px; font-weight: 650; }
+:is(input, select) { display: block; width: 100%; min-width: 0; min-height: 48px; margin-top: 5px; padding: 10px 12px; background: #fffdf9; border: 1px solid #8a877d; border-radius: 3px; font: 400 17px/1.3 var(--sh-text); color: inherit; }
+select { appearance: none; padding-right: 36px; background: #fffdf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231a1b17' stroke-width='1.8'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") right 12px center / 15px no-repeat; }
+.week { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 10px; }
+#calendar :is(.week, #dates, .part) button { min-height: 46px; border: 1px solid #b8b4a9; border-radius: 3px; font-variant-numeric: tabular-nums; transition: transform 140ms var(--sh-out), background-color 140ms ease, color 140ms ease; }
+.week button { width: 48px; }
+#dates { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+#dates button { min-width: 0; padding: 7px 0 5px; font-size: 15px; line-height: 1.2; }
+#dates strong { display: block; font-size: 23px; }
+#slots { margin-top: 16px; }
+.part { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 12px; padding: 5px 0; }
+.part > b { padding-top: 12px; font-size: 15px; font-weight: 650; }
+.part > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 6px; }
+#calendar button:disabled { opacity: .4; cursor: default; }
+#calendar button[aria-pressed="true"] { background: var(--sh-dark); border-color: var(--sh-dark); color: #fff; }
+aside { position: sticky; top: calc(var(--sh-nav) + 20px); display: grid; gap: 20px; padding: clamp(20px, 2.4vw, 34px); background: var(--sh-surface); }
+#summary { display: grid; gap: 4px; }
+#summary b { font: var(--sh-weight, 800) 38px/1 var(--sh-display); text-transform: uppercase; }
+#summary .when { font-size: 22px; font-weight: 650; }
+aside .cta { width: 100%; }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+form > :is(.cta, [role="alert"]) { grid-column: 1 / -1; }
+[role="alert"] { margin: 0; color: #972e14; font-size: 15px; font-weight: 600; }
+[role="alert"]:empty { display: none; }
+#warning { margin-top: 14px; }
+[aria-invalid="true"] { border-color: #972e14; }
+label > [role="alert"] { margin-top: 6px; }
+.done { display: grid; justify-items: start; gap: 14px; max-width: 760px; padding: clamp(22px, 3vw, 44px); background: var(--sh-surface); }
+.done h3 { font-size: clamp(44px, 5vw, 72px); line-height: .94; }
+.done .actions { margin-top: 10px; }
+
+#face { width: 84px; height: 94px; object-fit: cover; object-position: 50% 25%; filter: var(--sh-photo, none); }
+#face[hidden] { display: none; }
+
+/* the barber's own calendar, in a window over the page */
+html:has(#with[open]) { overflow: hidden; scrollbar-gutter: stable; }
+#with { width: min(1240px, 94vw); max-width: none; height: min(800px, 92svh); max-height: none; margin: auto; padding: 0; border: 0; border-radius: 3px; background: var(--sh-bg); color: var(--sh-ink); overflow: hidden; }
+#with[open] { display: grid; grid-template-columns: 300px minmax(0, 1fr); transition: opacity 200ms var(--sh-out), transform 260ms var(--sh-out); }
+@starting-style { #with[open] { opacity: 0; transform: translateY(16px); } }
+#with::backdrop { background: #0d100dcc; }
+.who { display: flex; flex-direction: column; min-height: 0; background: var(--sh-dark); color: var(--sh-light); }
+.who figure { flex: 1; min-height: 0; }
+.who img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: var(--sh-photo, none); }
+.who > div { padding: 22px 24px 26px; }
+:root .who h2 { margin: 0 0 10px; font-size: 46px; line-height: .94; }
+.who h2:focus { outline: none; }
+.who .days { color: #c9c4b6; }
+.with-main { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 30px 84px 30px 34px; }
+.with-main #calendar { margin: 0; }
+.with-main .fields { grid-template-columns: minmax(0, 1fr); }
+.with-main .fields label:last-child, .with-main #face { display: none; }   /* the window already says who */
+.with-main aside { top: 0; }
+.with-main form { grid-template-columns: minmax(0, 1fr); }
+#with-close { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 3px; background: var(--sh-dark); transition: transform 140ms var(--sh-out); }
+#with-close:active { transform: scale(.95); }
+#with-close i { width: 18px; height: 18px; rotate: 45deg; background: linear-gradient(var(--sh-light), var(--sh-light)) 50% / 100% 2px no-repeat, linear-gradient(var(--sh-light), var(--sh-light)) 50% / 2px 100% no-repeat; }
+
+
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover { filter: brightness(1.07); transform: translateY(-2px); }
+  .cta:active { transform: scale(.97); }
+  .line:hover { background-size: 0 1px; background-position: 100% calc(100% - 7px); }
+  #calendar :is(.week, #dates, .part) button:not(:disabled, [aria-pressed="true"]):hover { background: var(--sh-surface); }
+}
+@media (max-width: 1100px) {
+  .with-main .picker { grid-template-columns: minmax(0, 1fr); }
+  .with-main .picker > :first-child { padding-right: 0; }
+  .with-main aside { position: static; scroll-margin-top: 12px; }
+  #with[open] { grid-template-columns: 240px minmax(0, 1fr); }
+  form { grid-template-columns: 1fr; }
+}
+@media (max-width: 850px) {
+  .picker { grid-template-columns: minmax(0, 1fr); }
+  .picker > :first-child { padding-right: 0; }
+  aside { position: static; scroll-margin-top: 16px; }
+}
+@media (max-width: 700px) {
+  #with { width: 100%; height: 100dvh; border-radius: 0; }
+  #with[open] { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .who { flex-direction: row; align-items: center; padding-top: env(safe-area-inset-top); }
+  .who figure { flex: none; width: 96px; height: 108px; }
+  .who > div { padding: 10px 68px 10px 16px; }
+  :root .who h2 { margin-bottom: 6px; font-size: 32px; }
+  .who p { font-size: 15px; line-height: 1.3; }
+  .with-main { padding: 20px 20px calc(28px + env(safe-area-inset-bottom)); }
+  #with-close { top: calc(10px + env(safe-area-inset-top)); right: 10px; background: #ffffff1f; }
+}
+@media (max-width: 600px) {
+  .fields { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #dates { gap: 4px; }
+  .part { grid-template-columns: 1fr; gap: 6px; }
+  .part > b { padding-top: 4px; }
+  .part > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-height: 760px) { aside { position: static; } }
+@media (prefers-reduced-motion: reduce) {
+  #with, #with *, .cta, .line { transition-property: opacity, color, background-color !important; }
+  :is(.cta, .line, #calendar button):is(:hover, :active) { transform: none !important; }
+}

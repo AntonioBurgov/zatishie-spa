@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="bg" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<title>Затишие: масажи и спа в Пловдив от 26 €</title>
+<meta name="description" content="Масажно студио в центъра на Пловдив. Седем масажа от 30 до 90 минути, от 26 €. Избери час и терапевт онлайн.">
+<!-- A made-up studio: keep it out of search engines. Delete this line for a real client. -->
+<meta name="robots" content="noindex">
+<meta name="page-type" content="service"><meta name="site-kind" content="other">
+<meta name="theme-color" content="#24332b">
+<meta property="og:type" content="website"><meta property="og:locale" content="bg_BG">
+<meta property="og:title" content="Затишие: масажи и спа в Пловдив">
+<meta property="og:description" content="Седем масажа от 30 до 90 минути, от 26 €.">
+<meta property="og:url" content="https://antonioburgov.github.io/zatishie-spa/">
+<meta property="og:image" content="https://antonioburgov.github.io/zatishie-spa/assets/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- The Google script's /exec address. Empty = demo calendar, nothing is sent. -->
+<meta name="booking-endpoint" content="">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/tenor-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/css/booking.css"><link rel="stylesheet" href="assets/css/page.css">
+<script type="module" src="assets/system.js"></script><script type="module" src="assets/motion/motion.js"></script>
+</head>
+<body>
+<!-- Ideas from the Framer spa templates (Saltwell: choose by time; Spa Ember: where does it hurt; Spavelly: the visit step by step).
+     Stone, walnut and a quiet green; Tenor Sans, Commissioner. Taste: service page. The header video plays by itself, no scroll effect. -->
+<header class="top"><div class="wrap rail">
+  <a class="skip-link" href="#main">Към съдържанието</a>
+  <a href="#top" class="brand" aria-label="Затишие, начало">Затишие</a>
+  <nav id="links" aria-label="Страницата"><a href="#time">Масажи</a><a href="#where">Къде те стяга</a><a href="#prices">Цени</a><a href="#team">Терапевти</a><a href="#gift">Ваучер</a><a href="#faq">Въпроси</a></nav>
+  <a href="#booking" class="cta">Запази час</a>
+  <button id="menu" type="button" aria-controls="links" aria-expanded="false">Меню</button>
+</div></header>
+
+<main id="main">
+<section id="top" class="hero" data-enter>
+  <div class="film" aria-hidden="true">
+    <img src="assets/img/hero-poster.webp" alt="" width="1920" height="1080" fetchpriority="high">
+    <video id="loop" muted playsinline loop preload="auto" tabindex="-1"></video>
+    <video id="intro" muted playsinline preload="auto" tabindex="-1"></video>
+  </div>
+  <div class="wrap rail">
+    <h1><small>Масажи и спа в Пловдив</small>Един час<br>тишина.</h1>
+    <p class="sub">Седем масажа от 30 до 90 минути. Телефонът ти чака в шкафче.</p>
+    <div class="actions"><a class="cta" href="#booking">Запази час</a><a class="ghost" href="#time">Избери масаж</a></div>
+  </div>
+  <div class="wrap rail base"><a data-next-slot href="#booking">Виж свободните часове</a></div>
+</section>
+
+<section class="sec" id="time"><div class="wrap rail">
+  <h2>Колко време имаш?</h2>
+  <div class="clock" role="group" aria-label="Минути"><button type="button" data-min="30">30</button><button type="button" data-min="60">60</button><button type="button" data-min="90">90</button><span>минути</span></div>
+  <div id="cards" aria-live="polite"></div>
+</div></section>
+
+<section class="sec tint" id="where"><div class="wrap rail">
+  <div class="spot">
+    <div class="spot-text">
+      <h2>Къде те стяга?</h2>
+      <div id="spots" role="group" aria-label="Място"></div>
+      <div id="advice" aria-live="polite"><p class="why"></p><h3></h3><p class="fact"></p><a class="cta" href="#booking">Запази час</a></div>
+      <p class="care">При травма, бременност или силна болка първо питай лекар.</p>
+    </div>
+    <div class="body"><img src="assets/img/body.webp" width="1800" height="1200" loading="lazy" alt="Гръб на жена, легнала на масажна маса, гледан отгоре"><img src="assets/img/legs.webp" width="1800" height="1200" loading="lazy" alt="Крака върху масажна маса" aria-hidden="true"><div id="points"></div></div>
+  </div>
+</div></section>
+
+<section class="sec dark" id="prices"><div class="wrap rail">
+  <div class="menu">
+    <div><h2>Цени</h2><div id="board" data-assumed></div>
+      <p class="pack"><b>Карта за пет посещения: −10 %.</b> Важи шест месеца и можеш да я делиш с някого.</p></div>
+    <figure><img src="assets/img/room.webp" width="1200" height="1500" loading="lazy" alt="Стая за масаж със свещ, кърпа и масла"></figure>
+  </div>
+</div></section>
+
+<section class="sec" id="visit"><div class="wrap rail">
+  <div class="flow">
+    <figure><img src="assets/img/tea.webp" width="1200" height="1200" loading="lazy" alt="Чаша чай на слънчева маса"></figure>
+    <div><h2>Как минава един час</h2>
+      <ol data-assumed>
+        <li><b>10 минути преди</b><p>Чехли, чай и шкафче за телефона.</p></li>
+        <li><b>В началото</b><p>Казваш къде да натиснем и къде да не пипаме.</p></li>
+        <li><b>Следващите 60 минути</b><p>Масаж. Говорим само ако ти започнеш.</p></li>
+        <li><b>Още 10 минути</b><p>Лежиш, докато ти се стане. Не ги броим в цената.</p></li>
+      </ol></div>
+  </div>
+</div></section>
+
+<section class="sec" id="team"><div class="wrap rail">
+  <div class="head"><h2>В чии ръце си</h2><p>Избери терапевт и виж само неговите свободни часове.</p></div>
+  <div id="people"></div>
+</div></section>
+
+<section class="sec sage" id="gift"><div class="wrap rail">
+  <div class="gift">
+    <div><h2>Подари тишина</h2><p class="lead">Напиши картичката тук. Ваучерът идва по имейл и важи една година.</p>
+      <div class="gift-form">
+        <label>За кого е<input id="gift-name" maxlength="20" autocomplete="off" placeholder="Мама"></label>
+        <label>От кого е<input id="gift-from" maxlength="20" autocomplete="off" placeholder="Мария"></label>
+        <label class="wide">Масаж<select id="gift-what"></select></label>
+        <label class="wide">Пожелание на гърба<textarea id="gift-note" rows="2" maxlength="90" placeholder="Този час е само твой. Никой няма да ти звъни."></textarea></label>
+      </div>
+      <a class="cta" id="gift-go" href="mailto:zdravei@zatishie.example">Поръчай ваучер</a></div>
+    <div class="post">
+      <div class="card" data-look="leaf">
+        <div class="face front">
+          <span class="card-brand">Затишие</span>
+          <p class="card-for">За <b></b></p>
+          <p class="card-what"></p>
+          <svg class="stones" viewBox="0 0 240 260" aria-hidden="true">
+            <defs><radialGradient id="stone" cx=".36" cy=".22" r=".95"><stop offset="0" stop-color="#f1eee3"/><stop offset=".45" stop-color="#b9b7a8"/><stop offset="1" stop-color="#6d7164"/></radialGradient></defs>
+            <g class="rings"><ellipse cx="120" cy="226" rx="74" ry="13"/><ellipse cx="120" cy="226" rx="94" ry="19"/><ellipse cx="120" cy="226" rx="114" ry="26"/></g>
+            <path data-stone="1" d="M44 200c4-24 40-34 80-33 42 1 74 12 74 34 0 20-34 28-78 27-46-1-79-8-76-28z"/>
+            <path data-stone="2" d="M68 143c5-19 32-27 62-25 31 2 52 13 50 29-2 17-30 23-60 22-32-1-56-9-52-26z"/>
+            <path data-stone="3" d="M88 97c4-16 22-24 42-22 21 2 34 12 32 25-2 14-20 20-40 19-21-1-37-8-34-22z"/>
+          </svg>
+        </div>
+        <div class="face back" aria-hidden="true">
+          <p class="card-note"></p>
+          <p class="card-from">От <b></b></p>
+          <div class="card-side"><svg class="stamp" viewBox="0 0 60 72" aria-hidden="true"><rect x="3" y="3" width="54" height="66"/><path d="M13 53c1-6 9-8 18-8s17 3 17 8-8 7-18 7-18-2-17-7zM19 39c1-5 7-7 13-6s12 3 11 7-7 5-13 5-12-2-11-6zM24 28c1-4 5-5 9-5s8 3 7 6-5 4-9 4-8-2-7-5z"/></svg>
+            <p>Затишие<br>Центърът, Пловдив</p><p>Важи една година</p></div>
+        </div>
+      </div>
+      <div class="card-tools">
+        <button type="button" id="card-turn">Обърни картичката</button>
+        <div class="looks" role="group" aria-label="Цвят на картичката"><button type="button" data-look="leaf" aria-label="Зелена" aria-pressed="true"></button><button type="button" data-look="stone" aria-label="Каменна" aria-pressed="false"></button><button type="button" data-look="clay" aria-label="Теракота" aria-pressed="false"></button></div>
+      </div>
+      <p id="card-say" class="unseen" role="status"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap rail">
+  <div class="asks"><h2>Преди да дойдеш</h2>
+  <div>
+    <details open><summary>С какво да съм по време на масажа?</summary><p>По бельо, под голяма кърпа. Открива се само мястото, върху което работим.</p></details>
+    <details><summary>Мога ли да избера мъж или жена терапевт?</summary><p>Да. Избираш човека в календара и никой не го сменя без твое съгласие.</p></details>
+    <details><summary>Какво масло ползвате?</summary><p>Бадемово, без аромат. Ако имаш алергия към ядки, пиши го в бележката и взимаме гроздово.</p></details>
+    <details><summary>Ако закъснея?</summary><p>До 10 минути правим целия масаж. След това го скъсяваме, за да не чака следващият.</p></details>
+    <details><summary>Как се отказва час?</summary><p>До 4 часа по-рано, от страницата с резервацията. Без такса.</p></details>
+  </div></div>
+</div></section>
+
+<section class="sec tint" id="booking"><div class="wrap rail">
+  <h2 tabindex="-1">Запази час</h2>
+  <p id="mode"></p>
+  <p id="say" class="unseen" role="status"></p>
+  <div id="calendar"></div>
+  <noscript>Включи JavaScript за достъп до календара.</noscript>
+</div></section>
+</main>
+
+<dialog id="with" aria-labelledby="with-name">
+  <div class="who"><figure><img src="data:," width="800" height="898" alt=""></figure><div><h2 id="with-name" tabindex="-1"></h2><p class="role"></p><p class="days"></p></div></div>
+  <div class="with-main"></div>
+  <button type="button" id="with-close" aria-label="Затвори календара"><i></i></button>
+</dialog>
+
+<footer><div class="wrap rail">
+  <div class="foot">
+    <div>
+      <p class="big">Вратата е тиха.<br>Просто влез.</p>
+      <div class="actions"><a class="cta" href="#booking">Запази час</a><a class="ghost" href="mailto:zdravei@zatishie.example">Пиши ни</a></div>
+      <div class="office"><p>Студиото<br>Центърът, Пловдив</p><dl id="hours" data-assumed></dl></div>
+    </div>
+    <div class="map"><iframe loading="lazy" title="Карта: Центърът, Пловдив" src="https://www.google.com/maps?q=%D0%A6%D0%B5%D0%BD%D1%82%D1%8A%D1%80%2C+%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2&amp;z=15&amp;hl=bg&amp;output=embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+  <details id="privacy"><summary>Лични данни</summary><p id="policy"></p><p>Картата се зарежда от Google Maps, когато стигнеш до нея. Google получава IP адреса ти.</p></details>
+  <p class="credit">Демо · Elunex · Снимки: Pexels</p>
+</div></footer>
+
+<div class="dock"><a href="#prices">Виж цените</a><a class="cta" href="#booking">Запази час</a></div>
+
+<script src="assets/js/config.js"></script><script src="assets/js/booking-core.js"></script><script src="assets/js/booking-api.js"></script>
+<script src="assets/js/booking-ui.js"></script><script src="assets/js/massage-core.js"></script><script src="assets/js/site.js"></script>
+</body>
+</html>
